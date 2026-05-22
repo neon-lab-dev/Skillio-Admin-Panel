@@ -20,7 +20,6 @@ const Login = () => {
     register,
     handleSubmit,
     formState: { errors },
-    reset,
   } = useForm<FormValues>();
 
   const handleLogin: SubmitHandler<FormValues> = async (data) => {
@@ -30,7 +29,6 @@ const Login = () => {
     };
     try {
       const res = await login(loginData).unwrap();
-      reset();
       const user = res.data.profile;
       const token = res.data.accessToken;
       toast.success("Logged in successfully.");
